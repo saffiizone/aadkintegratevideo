@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Welcome to AADK — AADK JEMURSARI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #ff7a00;
+      --accent-mid: #ff5e00;
+      --accent-dark: #d94300;
+      --accent-soft: rgba(255, 122, 0, 0.24);
+      --accent-glow: rgba(255, 106, 0, 0.34);
+      --text: #ffffff;
+      --cream: #f4ebe2;
+      --location-text: #dfd5cb;
+      --muted: #b8afa6;
+      --error: #ff6b6b;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background-color: #090807;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (max-width: 767px) {
+      .option-card {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48);
+      }
+
+      .peek-item,
+      .peek-birth-pasta .peek-item,
+      .peek-birth-snack .peek-item,
+      .peek-birth-tumbler-bottom .peek-item {
+        filter: none;
+      }
+
+      .brand-logo img,
+      .center-group,
+      .welcome-heading,
+      .cards-stack {
+        transition: none;
+      }
+    }
+
+    #scene {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #0c0c0e;
+      overflow: hidden;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 20px calc(16px + env(safe-area-inset-bottom, 0px));
+      animation: overlayFadeIn 1.0s ease-out both;
+    }
+
+    .bg-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(9, 8, 7, 0.42);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @media (orientation: landscape) and (max-height: 620px) {
+      #scene {
+        padding: calc(8px + env(safe-area-inset-top, 0px)) 20px calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .content {
+        min-height: auto;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+
+      .brand-logo img,
+      .content.is-expanded .brand-logo img {
+        height: 68px;
+      }
+
+      .center-group,
+      .content.is-expanded .center-group {
+        gap: 10px;
+        margin: 4px auto;
+        padding: 2px 0;
+      }
+
+      .welcome-heading,
+      .content.is-expanded .welcome-heading {
+        font-size: 22px;
+      }
+
+      .vibe-line {
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+
+      .cards-stack,
+      .content.is-expanded .cards-stack {
+        gap: 28px;
+        margin-top: 22px;
+      }
+    }
+
+    @media (min-width: 900px) and (orientation: landscape) {
+      .content {
+        max-width: 500px;
+      }
+
+      .center-group {
+        max-width: 430px;
+      }
+    }
+
+    #scene::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.40) 100%);
+      z-index: 1;
+      pointer-events: none;
+      animation: overlayFadeIn 1.05s ease-out both;
+    }
+
+    #scene.dissolving {
+      pointer-events: none;
+      animation: sceneFadeOut 1.05s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    @keyframes overlayFadeIn {
+      0% { opacity: 0.2; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes elementSmoothIn {
+      0% { opacity: 0; transform: translate3d(0, 18px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes sceneFadeOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.03); }
+    }
+
+    @keyframes logoPulse {
+      0%, 100% {
+        opacity: 0.84;
+        filter: drop-shadow(0 0 4px rgba(255, 245, 230, 0.24));
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 12px rgba(255, 245, 230, 0.82))
+                drop-shadow(0 0 22px rgba(255, 195, 145, 0.42));
+      }
+    }
+
+    /* Lahir sekali dari 0% (tengah tombol orange Opsi 1) setelah jeda 2 detik ke posisi 95% */
+    @keyframes peekBirthOnce {
+      0% {
+        left: 50%;
+        top: 50%;
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.72) scaleY(var(--flip-y, 1)) rotate(0deg);
+      }
+      100% {
+        left: var(--anchor-x);
+        top: var(--anchor-y);
+        opacity: 1;
+        transform: translate(calc(-50% + var(--peek-x)), calc(-50% + var(--peek-y))) scale(1) scaleY(var(--flip-y, 1)) rotate(var(--peek-rot));
+      }
+    }
+
+    /* Loop selamanya antara 95% (luar) <-> 30% (masuk ke arah tombol), tidak pernah balik ke 0% */
+    @keyframes peekLoop95To30 {
+      0%, 100% {
+        left: var(--anchor-x);
+        top: var(--anchor-y);
+        opacity: 1;
+        transform: translate(calc(-50% + var(--peek-x)), calc(-50% + var(--peek-y))) scale(1) scaleY(var(--flip-y, 1)) rotate(var(--peek-rot));
+      }
+      50% {
+        left: var(--anchor-x);
+        top: var(--anchor-y);
+        opacity: 0.62;
+        transform: translate(calc(-50% + var(--peek-x) * 0.30), calc(-50% + var(--peek-y) * 0.30)) scale(0.88) scaleY(var(--flip-y, 1)) rotate(calc(var(--peek-rot) * 0.45));
+      }
+    }
+
+    @keyframes glassShimmer {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      38%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+
+    @keyframes inputShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      min-height: calc(100vh - 28px);
+      min-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .top-brand {
+      width: 100%;
+      opacity: 0;
+      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+
+    .brand-logo {
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .brand-logo img {
+      width: auto;
+      max-width: 210px;
+      height: 104px;
+      object-fit: contain;
+      display: inline-block;
+      transform: translate3d(0, 0, 0);
+      will-change: opacity, filter;
+      animation: logoPulse 2.6s ease-in-out infinite;
+      transition: height 0.28s ease;
+    }
+
+    .tagline {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 8px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .divider {
+      width: 150px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 0 auto;
+    }
+
+    .center-group {
+      width: 100%;
+      max-width: 392px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin: auto 0;
+      padding: 6px 0;
+      transition: gap 0.28s ease;
+    }
+
+    .middle-status {
+      width: 100%;
+      opacity: 0;
+      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+    }
+
+    .welcome-heading {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92);
+      margin-bottom: 5px;
+      transition: font-size 0.28s ease;
+    }
+
+    .vibe-line {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cream);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(18, 14, 12, 0.56);
+      border: 1px solid rgba(255, 138, 43, 0.32);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #ffbe8a;
+    }
+
+    .location-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .content.is-expanded .brand-logo img {
+      height: 74px;
+    }
+    .content.is-expanded .center-group {
+      gap: 12px;
+    }
+    .content.is-expanded .welcome-heading {
+      font-size: 23px;
+    }
+
+    .cards-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      margin-top: 42px;
+      opacity: 0;
+      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards;
+      transition: margin-top 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .content.is-expanded .cards-stack {
+      margin-top: 24px;
+    }
+
+    .option-card {
+      position: relative;
+      width: 100%;
+      border-radius: 20px;
+      padding: 13px 15px;
+      backdrop-filter: blur(12px) saturate(130%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      transform: translateZ(0);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: visible;
+    }
+
+    .card-collect {
+      z-index: 2;
+      background: linear-gradient(145deg, rgba(255, 106, 0, 0.24) 0%, rgba(26, 18, 13, 0.72) 100%);
+      border: 1px solid rgba(255, 165, 102, 0.42);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 4px 20px rgba(255, 106, 0, 0.18);
+    }
+
+    .card-skip {
+      z-index: 1;
+      background: linear-gradient(155deg, rgba(255, 106, 0, 0.14) 0%, rgba(22, 16, 12, 0.68) 100%);
+      border: 1px solid rgba(255, 165, 102, 0.34);
+    }
+
+    .opt1-btn-anchor {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+    }
+
+    .peek-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .peek-item {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 1;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.7));
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.72);
+      animation: peekBirthOnce 0.65s cubic-bezier(0.22, 1, 0.36, 1) calc(2s + var(--stagger, 0s)) 1 both;
+    }
+
+    .peek-item.is-looping {
+      animation: peekLoop95To30 3.2s ease-in-out 0s infinite;
+    }
+
+    .peek-pasta,
+    .peek-snack {
+      z-index: 5;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85));
+    }
+
+    .peek-tumbler-bottom {
+      z-index: 10;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85));
+    }
+
+    .peek-matcha {
+      --anchor-x: 9%;
+      --anchor-y: 0%;
+      width: 64px;
+      --peek-x: -18px;
+      --peek-y: -30px;
+      --peek-rot: -13deg;
+      --stagger: 0s;
+    }
+
+    .peek-kopi {
+      --anchor-x: 91%;
+      --anchor-y: 0%;
+      width: 66px;
+      --peek-x: 18px;
+      --peek-y: -31px;
+      --peek-rot: 13deg;
+      --stagger: 0.08s;
+    }
+
+    .peek-pasta {
+      --anchor-x: 11%;
+      --anchor-y: 100%;
+      width: 62px;
+      --peek-x: -18px;
+      --peek-y: 29px;
+      --peek-rot: -11deg;
+      --stagger: 0.16s;
+    }
+
+    .peek-snack {
+      --anchor-x: 89%;
+      --anchor-y: 100%;
+      width: 64px;
+      --peek-x: 18px;
+      --peek-y: 30px;
+      --peek-rot: 11deg;
+      --stagger: 0.24s;
+    }
+
+    .peek-tumbler-top {
+      --anchor-x: 50%;
+      --anchor-y: 0%;
+      width: 96px;
+      --peek-x: 10px;
+      --peek-y: -42px;
+      --peek-rot: 18deg;
+      --flip-y: 1;
+      --stagger: 0.32s;
+    }
+
+    .peek-tumbler-bottom {
+      --anchor-x: 50%;
+      --anchor-y: 100%;
+      width: 96px;
+      --peek-x: -10px;
+      --peek-y: 42px;
+      --peek-rot: -18deg;
+      --flip-y: -1;
+      --stagger: 0.40s;
+    }
+
+    @media (max-width: 375px) {
+      .peek-matcha         { width: 54px; --peek-x: -13px; --peek-y: -25px; }
+      .peek-kopi           { width: 56px; --peek-x: 13px; --peek-y: -26px; }
+      .peek-pasta          { width: 52px; --peek-x: -13px; --peek-y: 24px; }
+      .peek-snack          { width: 54px; --peek-x: 13px; --peek-y: 25px; }
+      .peek-tumbler-top    { width: 82px; --peek-x: 8px; --peek-y: -36px; }
+      .peek-tumbler-bottom { width: 82px; --peek-x: -8px; --peek-y: 36px; }
+    }
+
+    .action-btn {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-option-1 {
+      border: 1px solid rgba(255, 214, 180, 0.34);
+      background: linear-gradient(125deg, #ff7e0f 0%, #f55900 52%, #c93d00 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 4px 18px rgba(255, 106, 0, 0.36), inset 0 1px 0 rgba(255, 240, 225, 0.38);
+    }
+
+    .btn-option-1::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 38%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      pointer-events: none;
+      animation: glassShimmer 5.2s ease-in-out infinite;
+    }
+
+    .btn-option-2 {
+      border: 1px solid rgba(255, 185, 128, 0.44);
+      background: linear-gradient(125deg, rgba(255, 122, 15, 0.72) 0%, rgba(235, 84, 0, 0.62) 55%, rgba(190, 56, 0, 0.68) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38), 0 4px 16px rgba(255, 106, 0, 0.26), inset 0 1px 0 rgba(255, 230, 205, 0.28);
+    }
+
+    .action-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-option-1:hover:not(:disabled) {
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 6px 24px rgba(255, 110, 0, 0.48), inset 0 1px 0 rgba(255, 240, 225, 0.45);
+    }
+
+    .btn-option-2:hover:not(:disabled) {
+      border-color: rgba(255, 205, 160, 0.62);
+      background: linear-gradient(125deg, rgba(255, 128, 20, 0.82) 0%, rgba(240, 88, 0, 0.74) 55%, rgba(200, 60, 0, 0.78) 100%);
+    }
+
+    .action-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-option-1.is-active {
+      border-color: rgba(255, 232, 212, 0.65);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 175, 115, 0.35);
+    }
+
+    .btn-option-2.is-active {
+      border-color: rgba(255, 224, 196, 0.65);
+      background: linear-gradient(125deg, rgba(255, 128, 20, 0.86) 0%, rgba(240, 88, 0, 0.78) 55%, rgba(200, 60, 0, 0.82) 100%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(255, 150, 75, 0.35);
+    }
+
+    .btn-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-option-1 .btn-icon-box {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .btn-option-2 .btn-icon-box {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+    }
+
+    .btn-icon-box svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .btn-copy {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cta-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .cta-main {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.2px;
+      color: #ffffff;
+    }
+
+    .btn-option-2 .cta-main {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .cta-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #fff6ee;
+    }
+
+    .cta-sub {
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: rgba(255, 248, 242, 0.86);
+    }
+
+    .btn-option-2 .cta-sub {
+      color: rgba(255, 246, 238, 0.88);
+    }
+
+    .btn-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    }
+
+    .btn-option-1 .btn-chevron {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .btn-option-2 .btn-chevron {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .action-btn.is-active .btn-chevron {
+      transform: rotate(90deg);
+    }
+
+    .btn-chevron svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .form-panel {
+      position: relative;
+      z-index: 2;
+      display: none;
+      margin-top: 14px;
+      padding: 12px 6px 4px;
+      border-top: 1px solid rgba(255, 175, 115, 0.18);
+      text-align: left;
+      animation: panelReveal 0.26s ease-out both;
+    }
+
+    .card-collect .form-panel {
+      margin-top: 32px;
+    }
+
+    .form-panel.show {
+      display: block;
+    }
+
+    .form-panel.is-closing {
+      opacity: 0;
+      transform: translate3d(0, -4px, 0);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      pointer-events: none;
+    }
+
+    @keyframes panelReveal {
+      0% { opacity: 0; transform: translate3d(0, 6px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .panel-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #ffaa66;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .field-group {
+      margin-bottom: 9px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .field-hint {
+      font-size: 9.5px;
+      font-weight: 400;
+      color: rgba(244, 235, 226, 0.62);
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(12, 12, 14, 0.62);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .field-input.code-field {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .field-input::placeholder {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: rgba(235, 228, 220, 0.42);
+      letter-spacing: normal;
+      text-transform: none;
+      font-weight: 400;
+    }
+
+    .field-input:focus {
+      border-color: var(--accent);
+      background: rgba(14, 12, 10, 0.88);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .field-input.input-error {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.22);
+      animation: inputShake 0.32s ease;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #ff9494;
+      text-align: center;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 9px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 214, 180, 0.34);
+      background: linear-gradient(125deg, #ff7e0f 0%, #f55900 55%, #c93d00 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.1px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42), 0 4px 16px var(--accent-glow), inset 0 1px 0 rgba(255, 240, 225, 0.34);
+      transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    button:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .footer-brand {
+      padding-top: 8px;
+      padding-bottom: 4px;
+      font-size: 11.5px;
+      color: #e6ddd4;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      opacity: 0;
+      animation: elementSmoothIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+    }
+
+    .footer-brand svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .footer-brand span em {
+      color: #ff9436;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="scene">
+    <video id="bgVideo" class="bg-video" autoplay loop muted playsinline poster="bg-aadk-poster.webp" aria-hidden="true"></video>
+    <div class="bg-overlay" aria-hidden="true"></div>
+    <div class="content" id="contentBlock">
+      <div class="top-brand">
+        <div class="brand-logo">
+          <img src="logo.png" alt="AADK JEMURSARI" />
+        </div>
+        <div class="tagline">COFFEE &bull; CONNECT &bull; REPEAT</div>
+        <div class="divider"></div>
+      </div>
+
+      <div class="center-group">
+        <div class="middle-status">
+          <h1 class="welcome-heading">Welcome to AADK!</h1>
+          <p class="vibe-line">"Enjoy Your Internet and Coffee in Good Vibes"</p>
+          <div class="location-pill">
+            <span class="location-dot"></span>
+            <span>AADK JEMURSARI</span>
+          </div>
+        </div>
+
+        <div class="cards-stack">
+          <!-- Card Opsi 1: Liquid Glass + Primary Warm Orange Mesh -->
+          <div class="option-card card-collect">
+            <div class="opt1-btn-anchor">
+              <div class="peek-layer" aria-hidden="true">
+                <img src="item-matcha.png" alt="" class="peek-item peek-matcha" />
+                <img src="item-tumbler-black.png" alt="" class="peek-item peek-tumbler-top" />
+                <img src="item-kopi.png" alt="" class="peek-item peek-kopi" />
+                <img src="item-pasta.png" alt="" class="peek-item peek-pasta" />
+                <img src="item-tumbler-purple.png" alt="" class="peek-item peek-tumbler-bottom" />
+                <img src="item-snack.png" alt="" class="peek-item peek-snack" />
+              </div>
+
+              <button id="btnOptCollect" class="action-btn btn-option-1" type="button" aria-expanded="true">
+                <span class="btn-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/>
+                    <rect x="2" y="7" width="20" height="5" rx="1.5"/>
+                    <path d="M12 22V7"/>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                  </svg>
+                </span>
+                <span class="btn-copy">
+                  <span class="cta-title-row">
+                    <span class="cta-main">Collect Points Reward</span>
+                    <span class="cta-badge">+POIN</span>
+                  </span>
+                  <span class="cta-sub">Kumpulin poin tiap transaksi ! 
+Dapatkan promo menarik dan menangkan undian Tumblr.</span>
+                </span>
+                <span class="btn-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div id="panelCollect" class="form-panel">
+              <div class="panel-title">Yuk kumpulin terus point nya</div>
+
+              <div class="field-group">
+                <label for="namaInput" class="field-label">Nama</label>
+                <input
+                  id="namaInput"
+                  class="field-input"
+                  type="text"
+                  placeholder="Nama lengkap / panggilan"
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="waInput" class="field-label">No. Telp / WhatsApp</label>
+                <input
+                  id="waInput"
+                  class="field-input"
+                  type="tel"
+                  inputmode="tel"
+                  placeholder="Contoh : 081234567890 / +6281234567890"
+                  autocomplete="tel"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="codeCollectInput" class="field-label">
+                  <span>Kode Struk</span>
+                  <span class="field-hint">Tertera di bagian bawah struk</span>
+                </label>
+                <input
+                  id="codeCollectInput"
+                  class="field-input code-field"
+                  type="text"
+                  placeholder="Contoh : AADK99"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                />
+              </div>
+
+              <div id="errorCollect" class="error-msg"></div>
+
+              <button id="btnSubmitCollect" class="btn-submit" type="button">
+                Simpan Point &amp; Hubungkan Wi-Fi
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Opsi 2: Smoked Orange Liquid Glass + Orange Title -->
+          <div class="option-card card-skip">
+            <button id="btnOptSkip" class="action-btn btn-option-2" type="button" aria-expanded="false">
+              <span class="btn-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                  <circle cx="12" cy="20" r="1"/>
+                </svg>
+              </span>
+              <span class="btn-copy">
+                <span class="cta-title-row">
+                  <span class="cta-main">Skip Points Reward</span>
+                </span>
+                <span class="cta-sub">Langsung pakai kode struk tanpa kumpulin poin.</span>
+              </span>
+              <span class="btn-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </span>
+            </button>
+
+            <div id="panelSkip" class="form-panel">
+              <div class="panel-title">Skip Points Reward &mdash; Langsung Ngopi</div>
+
+              <div class="field-group">
+                <label for="codeSkipInput" class="field-label">
+                  <span>Kode Struk</span>
+                  <span class="field-hint">Tertera di bagian bawah struk</span>
+                </label>
+                <input
+                  id="codeSkipInput"
+                  class="field-input code-field"
+                  type="text"
+                  placeholder="Contoh : AADK99"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                />
+              </div>
+
+              <div id="errorSkip" class="error-msg"></div>
+
+              <button id="btnSubmitSkip" class="btn-submit" type="button">
+                Hubungkan Wi-Fi &amp; Lanjut Ngopi
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-brand">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0-5.75c-1.85 0-3.55-.75-4.81-1.97l1.42-1.42A4.7 4.7 0 0 1 12 13.25c1.28 0 2.45-.51 3.39-1.39l1.42 1.42A6.71 6.71 0 0 1 12 15.25zm0-4.5c-3.1 0-5.91-1.25-8-3.27l1.42-1.42A9.15 9.15 0 0 1 12 8.75c2.47 0 4.7-.98 6.33-2.58L19.75 7.6a11.16 11.16 0 0 1-7.75 3.15zM12 4a15.82 15.82 0 0 0-11.23 4.6l1.42 1.42A13.84 13.84 0 0 1 12 6c3.78 0 7.21-1.51 9.72-3.96L23.14 3.46A15.82 15.82 0 0 0 12 4z"/>
+        </svg>
+        <span>Internet Provided by <em>BLiP</em></span>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="dustCanvas"></canvas>
+
+  <script>
+    const GSHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQThRBtITpulKR3WMvsvn0hvXm7Wdk7ULqJgQgV08ulKnwAOzINieosR0B55ZG0_2n/exec";
+    const MIKROTIK_VOUCHER_PASSWORD = ""; // Kosongkan jika user voucher di MikroTik tanpa password
+    const MIKROTIK_STATUS_PATH = "/status";
+
+    // Konfigurasi nama file video background di repo GitHub
+    const VIDEO_PORTRAIT_SRC = "bg-aadk-portrait.mp4";
+    const VIDEO_LANDSCAPE_SRC = "bg-aadk-landscape.mp4";
+
+    const bgVideo = document.getElementById("bgVideo");
+    let currentVideoSrc = "";
+    let soundUnlocked = false;
+
+    function applyResponsiveVideoSource() {
+      if (!bgVideo) return;
+      const isPortrait = window.matchMedia("(orientation: portrait)").matches;
+      const targetSrc = isPortrait ? VIDEO_PORTRAIT_SRC : VIDEO_LANDSCAPE_SRC;
+      if (currentVideoSrc === targetSrc) return;
+      currentVideoSrc = targetSrc;
+      bgVideo.src = targetSrc;
+      bgVideo.load();
+      bgVideo.play().catch(function () {});
+    }
+
+    function unlockBackgroundSound() {
+      if (!bgVideo || soundUnlocked) return;
+      soundUnlocked = true;
+      bgVideo.muted = false;
+      bgVideo.volume = 0.4;
+      bgVideo.play().catch(function () {});
+    }
+
+    applyResponsiveVideoSource();
+    window.addEventListener("resize", applyResponsiveVideoSource);
+    window.addEventListener("orientationchange", function () {
+      setTimeout(applyResponsiveVideoSource, 120);
+    });
+
+    document.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("input, textarea, select, button, .btn, [role='button']")) {
+        unlockBackgroundSound();
+      }
+    }, { passive: true });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.target.matches("input, textarea, select")) {
+        unlockBackgroundSound();
+      }
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const loginUrl = urlParams.get("login_url") || "http://192.168.50.1/login";
+    const macAddr = urlParams.get("mac") || "unknown-mac";
+    const ipAddr = urlParams.get("ip") || "unknown-ip";
+    const mikrotikError = (urlParams.get("error") || "").trim();
+
+    function buildStatusUrl(guestName) {
+      const cleanName = (guestName || "Guest").trim();
+      try {
+        const u = new URL(loginUrl);
+        u.pathname = MIKROTIK_STATUS_PATH;
+        u.search = "";
+        u.searchParams.set("name", cleanName);
+        return u.toString();
+      } catch (e) {
+        const cleanBase = loginUrl.replace(/\/login.*$/i, "");
+        return `${cleanBase}${MIKROTIK_STATUS_PATH}?name=${encodeURIComponent(cleanName)}`;
+      }
+    }
+
+    const btnOptCollect = document.getElementById("btnOptCollect");
+    const btnOptSkip = document.getElementById("btnOptSkip");
+    const panelCollect = document.getElementById("panelCollect");
+    const panelSkip = document.getElementById("panelSkip");
+
+    const namaInput = document.getElementById("namaInput");
+    const waInput = document.getElementById("waInput");
+    const codeCollectInput = document.getElementById("codeCollectInput");
+    const errorCollect = document.getElementById("errorCollect");
+    const btnSubmitCollect = document.getElementById("btnSubmitCollect");
+
+    const codeSkipInput = document.getElementById("codeSkipInput");
+    const errorSkip = document.getElementById("errorSkip");
+    const btnSubmitSkip = document.getElementById("btnSubmitSkip");
+
+    const scene = document.getElementById("scene");
+    const contentBlock = document.getElementById("contentBlock");
+    const canvas = document.getElementById("dustCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let closePanelTimer = null;
+
+    function hidePanelSmooth(panelEl) {
+      if (!panelEl.classList.contains("show")) return;
+      panelEl.classList.add("is-closing");
+      clearTimeout(closePanelTimer);
+      closePanelTimer = setTimeout(function () {
+        panelEl.classList.remove("show");
+        panelEl.classList.remove("is-closing");
+      }, 140);
+    }
+
+    function collapseAllModes() {
+      btnOptCollect.classList.remove("is-active");
+      btnOptSkip.classList.remove("is-active");
+      btnOptCollect.setAttribute("aria-expanded", "false");
+      btnOptSkip.setAttribute("aria-expanded", "false");
+      hidePanelSmooth(panelCollect);
+      hidePanelSmooth(panelSkip);
+      contentBlock.classList.remove("is-expanded");
+      clearErrors();
+    }
+
+    function setActiveMode(mode, options) {
+      const shouldFocus = !(options && options.autoFocus === false);
+      const isAlreadyOpen =
+        (mode === "collect" && btnOptCollect.classList.contains("is-active")) ||
+        (mode === "skip" && btnOptSkip.classList.contains("is-active"));
+
+      if (isAlreadyOpen) {
+        collapseAllModes();
+        return;
+      }
+
+      clearTimeout(closePanelTimer);
+      panelCollect.classList.remove("is-closing");
+      panelSkip.classList.remove("is-closing");
+      contentBlock.classList.add("is-expanded");
+
+      if (mode === "collect") {
+        btnOptCollect.classList.add("is-active");
+        btnOptSkip.classList.remove("is-active");
+        btnOptCollect.setAttribute("aria-expanded", "true");
+        btnOptSkip.setAttribute("aria-expanded", "false");
+        panelCollect.classList.add("show");
+        panelSkip.classList.remove("show");
+        if (shouldFocus) {
+          setTimeout(function () {
+            try { namaInput.focus({ preventScroll: true }); } catch (e) { namaInput.focus(); }
+          }, 180);
+        }
+      } else {
+        btnOptSkip.classList.add("is-active");
+        btnOptCollect.classList.remove("is-active");
+        btnOptSkip.setAttribute("aria-expanded", "true");
+        btnOptCollect.setAttribute("aria-expanded", "false");
+        panelSkip.classList.add("show");
+        panelCollect.classList.remove("show");
+        if (shouldFocus) {
+          setTimeout(function () {
+            try { codeSkipInput.focus({ preventScroll: true }); } catch (e) { codeSkipInput.focus(); }
+          }, 140);
+        }
+      }
+    }
+
+    btnOptCollect.addEventListener("click", function () {
+      setActiveMode("collect");
+    });
+
+    btnOptSkip.addEventListener("click", function () {
+      setActiveMode("skip");
+    });
+
+    function formatMikrotikError(err) {
+      const lower = err.toLowerCase();
+      if (lower.indexOf("simultaneous") !== -1 || lower.indexOf("session limit") !== -1) {
+        return "Kuota kode struk ini sudah penuh (maksimal 15 perangkat).";
+      }
+      if (lower.indexOf("invalid") !== -1 || lower.indexOf("not found") !== -1 || lower.indexOf("password") !== -1) {
+        return "Kode struk tidak valid atau sudah kedaluwarsa (lewat 24 jam).";
+      }
+      if (lower.indexOf("uptime") !== -1 || lower.indexOf("expired") !== -1) {
+        return "Masa aktif kode struk ini sudah habis (24 jam).";
+      }
+      return "Gagal terhubung: " + err;
+    }
+
+    if (mikrotikError && mikrotikError.indexOf("$(") === -1) {
+      const msg = formatMikrotikError(mikrotikError);
+      setActiveMode("skip");
+      codeSkipInput.classList.add("input-error");
+      errorSkip.textContent = msg;
+      errorSkip.classList.add("show");
+    } else {
+      setActiveMode("collect", { autoFocus: false });
+    }
+
+    function normalizePhone(rawPhone) {
+      let digits = rawPhone.replace(/\D+/g, "");
+      if (digits.startsWith("0")) {
+        digits = "62" + digits.slice(1);
+      } else if (digits.startsWith("8")) {
+        digits = "62" + digits;
+      }
+      return digits;
+    }
+
+    function isValidIndonesianPhone(rawPhone) {
+      const cleaned = rawPhone.replace(/[\s\-().+]/g, "");
+      if (!/^(08|628|8)[0-9]{8,12}$/.test(cleaned)) {
+        return false;
+      }
+      const normalized = normalizePhone(cleaned);
+      if (normalized.length < 11 || normalized.length > 15) {
+        return false;
+      }
+      const subscriberPart = normalized.slice(3);
+      if (/^(\d)\1+$/.test(subscriberPart)) {
+        return false;
+      }
+      return true;
+    }
+
+    function showFieldError(inputEl, errEl, message) {
+      inputEl.classList.remove("input-error");
+      void inputEl.offsetWidth;
+      inputEl.classList.add("input-error");
+      errEl.textContent = message;
+      errEl.classList.add("show");
+      inputEl.focus();
+    }
+
+    function clearErrors() {
+      [namaInput, waInput, codeCollectInput, codeSkipInput].forEach(function (el) {
+        el.classList.remove("input-error");
+      });
+      [errorCollect, errorSkip].forEach(function (el) {
+        el.classList.remove("show");
+        el.textContent = "";
+      });
+    }
+
+    [namaInput, waInput, codeCollectInput, codeSkipInput].forEach(function (el) {
+      el.addEventListener("input", clearErrors);
+    });
+
+    function sendToGoogleSheet(payload) {
+      if (!GSHEET_WEBHOOK_URL || GSHEET_WEBHOOK_URL.indexOf("http") !== 0) {
+        return Promise.resolve();
+      }
+      return Promise.race([
+        fetch(GSHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch(function () {}),
+        new Promise(function (resolve) {
+          setTimeout(resolve, 1200);
+        })
+      ]);
+    }
+
+    function submitMikrotikLogin(username, password, dstUrl) {
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = loginUrl;
+
+      const fields = {
+        username: username,
+        password: password,
+        dst: dstUrl
+      };
+
+      Object.keys(fields).forEach(function (key) {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = fields[key];
+        form.appendChild(input);
+      });
+
+      document.body.appendChild(form);
+      form.submit();
+    }
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function playDustDissolve() {
+      const rect = contentBlock.getBoundingClientRect();
+      const targets = document.querySelectorAll(".top-brand, .middle-status, .option-card, .footer-brand");
+      const rects = targets.length
+        ? Array.from(targets).map(function (el) { return el.getBoundingClientRect(); }).filter(function (r) { return r.width > 0 && r.height > 0; })
+        : [rect];
+
+      const particles = [];
+      const palette = [
+        { r: 255, g: 122, b: 0 },
+        { r: 255, g: 158, b: 68 },
+        { r: 255, g: 214, b: 170 },
+        { r: 255, g: 250, b: 245 }
+      ];
+
+      const total = 260;
+      for (let i = 0; i < total; i++) {
+        const box = rects[i % rects.length] || rect;
+        const px = box.left + Math.random() * box.width;
+        const py = box.top + Math.random() * box.height;
+        const isEmber = i % 4 === 0;
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.15;
+        const speed = isEmber ? (0.55 + Math.random() * 1.8) : (0.9 + Math.random() * 2.8);
+        const col = palette[Math.floor(Math.random() * palette.length)];
+
+        particles.push({
+          x: px,
+          y: py,
+          vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 1.1,
+          vy: Math.sin(angle) * speed - (isEmber ? 0.35 : 0.75),
+          radius: isEmber ? (2.6 + Math.random() * 3.4) : (1.2 + Math.random() * 2.1),
+          alpha: 0,
+          maxAlpha: isEmber ? (0.75 + Math.random() * 0.25) : (0.65 + Math.random() * 0.35),
+          delayFrames: Math.floor((i / total) * 18 + Math.random() * 6),
+          fadeInSpeed: 0.14 + Math.random() * 0.08,
+          decay: isEmber ? (0.0085 + Math.random() * 0.0065) : (0.011 + Math.random() * 0.008),
+          swayAmp: 0.25 + Math.random() * 0.65,
+          swayFreq: 0.04 + Math.random() * 0.05,
+          phase: Math.random() * Math.PI * 2,
+          col: col,
+          isEmber: isEmber
+        });
+      }
+
+      scene.classList.add("dissolving");
+
+      return new Promise(function (resolve) {
+        let frame = 0;
+
+        function animate() {
+          frame++;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (frame <= p.delayFrames) {
+              alive = true;
+              continue;
+            }
+            if (p.alpha < 0) continue;
+
+            if (p.alpha === 0 && frame > p.delayFrames) {
+              p.alpha = 0.01;
+            }
+
+            if (p.alpha > 0) {
+              alive = true;
+              const swayPhase = p.phase + frame * p.swayFreq;
+              p.x += p.vx + Math.sin(swayPhase) * p.swayAmp;
+              p.y += p.vy;
+              p.vx *= 0.988;
+              p.vy *= 0.992;
+
+              if (frame - p.delayFrames < 8) {
+                p.alpha = Math.min(p.maxAlpha, p.alpha + p.fadeInSpeed);
+              } else {
+                p.alpha -= p.decay;
+              }
+
+              if (p.alpha > 0.01) {
+                const a = Math.max(0, p.alpha);
+                const glowR = p.radius * (p.isEmber ? 3.2 : 2.4);
+                const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowR);
+                grad.addColorStop(0, `rgba(${p.col.r}, ${p.col.g}, ${p.col.b}, ${a})`);
+                grad.addColorStop(0.45, `rgba(${p.col.r}, ${p.col.g}, ${p.col.b}, ${(a * 0.45).toFixed(3)})`);
+                grad.addColorStop(1, `rgba(${p.col.r}, ${p.col.g}, ${p.col.b}, 0)`);
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, glowR, 0, Math.PI * 2);
+                ctx.fill();
+              } else {
+                p.alpha = -2;
+              }
+            }
+          }
+
+          if (alive) {
+            requestAnimationFrame(animate);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            resolve();
+          }
+        }
+        requestAnimationFrame(animate);
+      });
+    }
+
+    let isSubmitting = false;
+
+    async function handleCollectSubmit() {
+      if (isSubmitting) return;
+      clearErrors();
+
+      const nama = namaInput.value.trim();
+      const rawPhone = waInput.value.trim();
+      const phoneDigits = normalizePhone(rawPhone);
+      const code = codeCollectInput.value.trim().toUpperCase().replace(/\s+/g, "");
+
+      if (!nama || nama.length < 2) {
+        showFieldError(namaInput, errorCollect, "Isi nama kamu dulu ya.");
+        return;
+      }
+      if (!isValidIndonesianPhone(rawPhone)) {
+        showFieldError(waInput, errorCollect, "Please enter a valid phone number.");
+        return;
+      }
+      if (!code || code.length < 3) {
+        showFieldError(codeCollectInput, errorCollect, "Masukkan kode struk dari transaksi kamu.");
+        return;
+      }
+
+      isSubmitting = true;
+      btnOptCollect.disabled = true;
+      btnOptSkip.disabled = true;
+      btnSubmitCollect.disabled = true;
+      btnSubmitCollect.textContent = "Menghubungkan Wi-Fi...";
+
+      await Promise.all([
+        sendToGoogleSheet({
+          voucher: code,
+          nama: nama,
+          whatsapp: phoneDigits,
+          action: "collect_point_aadk_kopi",
+          mac: macAddr,
+          ip: ipAddr
+        }),
+        playDustDissolve()
+      ]);
+
+      submitMikrotikLogin(code, MIKROTIK_VOUCHER_PASSWORD, buildStatusUrl(nama));
+    }
+
+    async function handleSkipSubmit() {
+      if (isSubmitting) return;
+      clearErrors();
+
+      const code = codeSkipInput.value.trim().toUpperCase().replace(/\s+/g, "");
+      if (!code || code.length < 3) {
+        showFieldError(codeSkipInput, errorSkip, "Masukkan kode struk dari transaksi kamu.");
+        return;
+      }
+
+      isSubmitting = true;
+      btnOptCollect.disabled = true;
+      btnOptSkip.disabled = true;
+      btnSubmitSkip.disabled = true;
+      btnSubmitSkip.textContent = "Menghubungkan Wi-Fi...";
+
+      await Promise.all([
+        sendToGoogleSheet({
+          voucher: code,
+          action: "skip_point_aadk_kopi",
+          mac: macAddr,
+          ip: ipAddr
+        }),
+        playDustDissolve()
+      ]);
+
+      submitMikrotikLogin(code, MIKROTIK_VOUCHER_PASSWORD, buildStatusUrl("Guest"));
+    }
+
+    btnSubmitCollect.addEventListener("click", handleCollectSubmit);
+    btnSubmitSkip.addEventListener("click", handleSkipSubmit);
+
+    [namaInput, waInput, codeCollectInput].forEach(function (el) {
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleCollectSubmit();
+        }
+      });
+    });
+
+    codeSkipInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleSkipSubmit();
+      }
+    });
+
+    document.querySelectorAll(".peek-item").forEach(function (el) {
+      el.addEventListener("animationend", function (e) {
+        if (e.animationName === "peekBirthOnce") {
+          el.classList.add("is-looping");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
